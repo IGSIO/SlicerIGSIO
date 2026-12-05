@@ -38,7 +38,16 @@ mark_as_superbuild(SlicerIGSIO_USE_VP9:BOOL)
 set(SlicerIGSIO_USE_GPU_DEFAULT OFF)
 find_package(OpenCL QUIET)
 if(OpenCL_FOUND AND NOT APPLE)
-  set(SlicerIGSIO_USE_GPU_DEFAULT ON)
+  # IGSIO needs the OpenCL C++ bindings, which are packaged separately from the C headers.
+  find_path(SlicerIGSIO_OpenCL_CXX_INCLUDE_DIR
+    NAMES CL/opencl.hpp CL/cl2.hpp CL/cl.hpp
+    PATHS ${OpenCL_INCLUDE_DIRS}
+    NO_DEFAULT_PATH
+    )
+  mark_as_advanced(SlicerIGSIO_OpenCL_CXX_INCLUDE_DIR)
+  if(SlicerIGSIO_OpenCL_CXX_INCLUDE_DIR)
+    set(SlicerIGSIO_USE_GPU_DEFAULT ON)
+  endif()
 endif()
 
 option(SlicerIGSIO_USE_GPU "Build with GPU support" ${SlicerIGSIO_USE_GPU_DEFAULT})
