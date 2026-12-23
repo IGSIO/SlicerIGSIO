@@ -103,7 +103,7 @@ void qSlicerVideoUtilModuleWidget::setup()
   this->Superclass::setup();
 
   connect(d->encodeButton, SIGNAL(clicked()), this, SLOT(encodeVideo()));
-  connect(d->codecSelector, SIGNAL(currentIndexChanged(const QString&)), this, SLOT(onCodecChanged(QString)));
+  connect(d->codecSelector, SIGNAL(currentTextChanged(const QString&)), this, SLOT(onCodecChanged(QString)));
 
   std::vector<std::string> codecFourCCs = vtkStreamingVolumeCodecFactory::GetInstance()->GetStreamingCodecFourCCs();
   QStringList codecs;
